@@ -53,3 +53,6 @@ $route['default_controller'] = 'test';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 $route['admin/form_pinjam'] = 'admin/form_peminjaman';
+$route['admin/katalog'] = 'admin/buku';
+$route['admin/tambah-buku'] = 'admin/tambah_buku';
+$route['admin/simpan-buku'] = 'admin/simpan';
