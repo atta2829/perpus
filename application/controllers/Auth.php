@@ -3,40 +3,42 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Auth extends CI_Controller {
 
-   public function proses_login() {
-    $username = $this->input->post('username');
-    $password = $this->input->post('password');
+    public function login() {
+        $this->load->view('auth/login');
+    }
 
-    $user = $this->db->get_where('user', [
-        'username' => $username,
-        'password' => $password
-    ])->row();
+    public function proses_login() {
+        $username = $this->input->post('username');
+        $password = $this->input->post('password');
 
-    if($user) {
-        $this->session->set_userdata([
-            'id' => $user->id,
-            'nama' => $user->nama,
-            'role' => $user->role,
-            'login' => TRUE
-        ]);
+        $user = $this->db->get_where('user', [
+            'username' => $username,
+            'password' => $password
+        ])->row();
 
-        if($user->role == 'admin') {
-            redirect('admin');
+        if ($user) {
+
+            $this->session->set_userdata([
+                'id'    => $user->id,
+                'nama'  => $user->nama,
+                'role'  => $user->role,
+                'login' => TRUE
+            ]);
+
+            // redirect berdasarkan role
+            if ($user->role == 'admin') {
+                redirect('admin');
+            } else {
+                redirect('siswa');
+            }
+
         } else {
-            redirect('siswa');
+            echo "Login gagal.";
         }
-
-    } else {
-        echo "Login gagal.";
     }
-}
 
-    public function index() {
-        $this->load->view('login');
-    }
     public function logout() {
-    session_start();
-    session_destroy();
-    redirect('auth');
-}
+        $this->session->sess_destroy();
+        redirect('auth/login');
+    }
 }
